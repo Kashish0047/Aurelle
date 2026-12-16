@@ -66,7 +66,7 @@ export const siteConfig: SiteConfig = {
     grain: true,
     smoothScroll: true,
     whatsappButton: true,
-    mobile3d: false, // true = lite 3D on phones too (slower mobile load)
+    mobile3d: true, // true = lite 3D on phones too (slower mobile load)
   },
 
   nav: [
