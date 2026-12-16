@@ -131,6 +131,11 @@ export function Navbar() {
         hidden && !open ? "-translate-y-full" : "translate-y-0",
       )}
     >
+      {siteConfig.sampleNotice && (
+        <p className="flex h-[var(--notice-height)] items-center justify-center bg-ink px-4 text-center text-[0.68rem] uppercase tracking-[0.2em] text-bg">
+          {siteConfig.sampleNotice}
+        </p>
+      )}
       <div
         className={cn(
           "border-b transition-[background-color,border-color,backdrop-filter] duration-500",
@@ -209,7 +214,7 @@ export function Navbar() {
             role="dialog"
             aria-modal="true"
             aria-label={ui.primaryNav}
-            className="fixed inset-0 z-40 flex flex-col bg-bg-alt pt-[var(--nav-height)] lg:hidden"
+            className="fixed inset-0 z-40 flex flex-col bg-bg-alt pt-[var(--header-height)] lg:hidden"
             // Circular reveal expanding from the burger button (top-right).
             initial={{ clipPath: "circle(0% at calc(100% - 2.5rem) 2.25rem)" }}
             animate={{ clipPath: "circle(150% at calc(100% - 2.5rem) 2.25rem)" }}

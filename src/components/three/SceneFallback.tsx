@@ -21,7 +21,7 @@ export function SceneFallback() {
       <div
         aria-hidden
         className={cn(
-          "absolute left-1/2 top-[22%] size-[min(80vw,26rem)] -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl md:left-[70%] md:top-1/2 md:size-[min(44vw,40rem)]",
+          "absolute left-1/2 top-1/2 size-[min(80vw,26rem)] -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl md:left-[70%] md:top-1/2 md:size-[min(44vw,40rem)]",
           // Gradient only where the 3D can run: motion allowed (and wide screens, unless mobile3d).
           phonesGetImage ? "hidden md:motion-safe:block" : "hidden motion-safe:block",
         )}
@@ -34,8 +34,9 @@ export function SceneFallback() {
 
       <div
         className={cn(
-          "absolute left-1/2 top-[calc(var(--nav-height)+0.75rem)] aspect-[3/4] w-[min(40vw,10rem)] -translate-x-1/2 overflow-hidden rounded-t-full rounded-b-[1.5rem]",
-          "md:left-auto md:right-[6%] md:top-1/2 md:w-[min(30vw,24rem)] md:translate-x-0 md:-translate-y-1/2",
+          // Phones: centred in the hero's own visual stage (see Hero), sized to its height.
+          "absolute left-1/2 top-1/2 aspect-[3/4] h-[88%] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-t-full rounded-b-[1.5rem]",
+          "md:left-auto md:right-[6%] md:h-auto md:w-[min(30vw,24rem)] md:translate-x-0",
           // Image everywhere else (phones without mobile3d, and reduced motion at any size).
           phonesGetImage ? "block md:motion-safe:hidden" : "block motion-safe:hidden",
         )}

@@ -16,7 +16,7 @@ const sections = (services: string[]): FormSectionDef[] => [
     title: "About the client",
     fields: [
       { type: "text", name: "name", label: "Name", placeholder: "Priya S." },
-      { type: "text", name: "location", label: "Area (optional)", placeholder: "Bandra" },
+      { type: "text", name: "location", label: "Area (optional)", placeholder: "South Congress" },
       { type: "text", name: "service", label: "Service they had (optional)", suggestions: services },
       {
         type: "image",

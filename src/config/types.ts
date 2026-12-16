@@ -250,8 +250,12 @@ export interface SiteConfig {
     show: boolean;
     prefix: string;
     name: string;
-    url: string;
+    /** null = show the name as plain text */
+    url: string | null;
   };
+
+  /** Thin strip above the navbar, e.g. "Sample website by …" for a demo build. null = hidden. */
+  sampleNotice: string | null;
 }
 
 /* ------------------------------------------------------------------ */
@@ -341,7 +345,11 @@ export interface ContentConfig {
     /** WhatsApp text for "Enquire". `{package}` is replaced with the package name. */
     enquiryMessage: string;
   };
-  testimonials: SectionHeading & { googleReviewsLabel: string };
+  testimonials: SectionHeading & {
+    googleReviewsLabel: string;
+    /** Tag on every review card, e.g. "Sample review" on a demo site. Leave out for real reviews. */
+    sampleLabel?: string;
+  };
   offers: {
     eyebrow: string;
     title: string;

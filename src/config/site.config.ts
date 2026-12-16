@@ -13,8 +13,8 @@ export const siteConfig: SiteConfig = {
     "Aurelle Beauty Studio is a calm, light-filled salon for skin rituals, hair colour, nails and bridal makeup. Book your appointment online in under a minute.",
   logo: null, // e.g. { src: "/images/logo.svg", alt: "Aurelle", width: 140, height: 40 }
   url: "https://aurelle.example.com",
-  locale: "en-IN",
-  currency: "INR",
+  locale: "en-US",
+  currency: "USD",
 
   // "blush" | "noir-gold" | "sage" | "lavender"
   theme: "blush",
@@ -79,12 +79,9 @@ export const siteConfig: SiteConfig = {
   ],
   bookCtaLabel: "Book Now",
 
-  rating: {
-    value: 4.9,
-    count: 1280,
-    source: "Google",
-    url: "https://www.google.com/maps",
-  },
+  // Sample site: no real reviews, so no rating chip. For a real client, e.g.
+  // { value: 4.9, count: 1280, source: "Google", url: "https://g.page/..." }
+  rating: null,
 
   contact: {
     phone: "+91 9215870786",
@@ -92,16 +89,16 @@ export const siteConfig: SiteConfig = {
     whatsappMessage: "Hi Aurelle! I'd like to book an appointment.",
     email: "hello@aurelle.example.com",
     address: {
-      line1: "14 Petal Lane, Ground Floor",
-      line2: "Near Carter Road Promenade",
-      city: "Mumbai",
-      region: "Maharashtra",
-      postalCode: "400050",
-      country: "IN",
+      line1: "1418 South Congress Ave, Suite 120",
+      line2: "South Congress District",
+      city: "Austin",
+      region: "TX",
+      postalCode: "78704",
+      country: "US",
     },
-    mapsEmbedUrl: "https://www.google.com/maps?q=Bandra+West,+Mumbai&output=embed",
-    mapsLink: "https://maps.google.com/?q=Bandra+West,+Mumbai",
-    geo: { lat: 19.0596, lng: 72.8295 },
+    mapsEmbedUrl: "https://www.google.com/maps?q=South+Congress+Ave,+Austin,+TX&output=embed",
+    mapsLink: "https://maps.google.com/?q=South+Congress+Ave,+Austin,+TX",
+    geo: { lat: 30.2501, lng: -97.7497 },
   },
 
   socials: [
@@ -113,9 +110,9 @@ export const siteConfig: SiteConfig = {
 
   seo: {
     titleTemplate: "%s · Aurelle Beauty Studio",
-    defaultTitle: "Aurelle Beauty Studio — Skin, Hair & Bridal Makeup in Mumbai",
+    defaultTitle: "Aurelle Beauty Studio — Skin, Hair & Bridal Makeup in Austin, TX",
     keywords: [
-      "beauty salon Mumbai",
+      "beauty salon Austin",
       "bridal makeup artist",
       "hair colour",
       "facial",
@@ -123,7 +120,7 @@ export const siteConfig: SiteConfig = {
       "nail art",
     ],
     ogImage: { src: "/images/og.jpg", alt: "Aurelle Beauty Studio interior bathed in warm light" },
-    priceRange: "₹₹",
+    priceRange: "$$",
   },
 
   // Where the website reads its content:
@@ -142,7 +139,11 @@ export const siteConfig: SiteConfig = {
   credit: {
     show: true,
     prefix: "Website by",
-    name: "Your Studio Name",
-    url: "https://example.com",
+    name: "Kashish",
+    url: null, // add a portfolio link here to make the name clickable
   },
+
+  // Thin strip above the navbar marking this as a demo, so nobody mistakes it for a real salon.
+  // Set to null for a real client's site.
+  sampleNotice: "Sample website by Kashish",
 };

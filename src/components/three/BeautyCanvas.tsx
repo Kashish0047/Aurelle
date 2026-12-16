@@ -15,6 +15,8 @@ interface Props extends SceneInputs {
   mode: SceneMode;
   /** Services mode: category of each card along the track (drives the tint). */
   categories?: string[];
+  /** Phones: the canvas is its own small stage above the hero text, so centre and fit the product. */
+  compact?: boolean;
 }
 
 /**
@@ -31,7 +33,7 @@ interface Props extends SceneInputs {
  *  - frameloop switches to "demand" whenever the canvas is off-screen
  *  - fades in once ready, over the CSS gradient placeholder
  */
-export default function BeautyCanvas({ quality, mode, categories, scroll, pointer }: Props) {
+export default function BeautyCanvas({ quality, mode, categories, compact = false, scroll, pointer }: Props) {
   const wrap = useRef<HTMLDivElement>(null);
   const [onScreen, setOnScreen] = useState(true);
   const [ready, setReady] = useState(false);
@@ -57,10 +59,11 @@ export default function BeautyCanvas({ quality, mode, categories, scroll, pointe
     >
       <SceneErrorBoundary>
         <Canvas
-          dpr={[1, quality === "high" ? 1.5 : 1]}
+          // The compact phone stage is small, so smooth edges (antialias, higher DPR) stay cheap there.
+          dpr={[1, quality === "high" || compact ? 1.5 : 1]}
           frameloop={!ready ? "never" : onScreen ? "always" : "demand"}
           camera={{ position: [0, 0, 7], fov: 35 }}
-          gl={{ antialias: quality === "high", alpha: true, powerPreference: "high-performance" }}
+          gl={{ antialias: quality === "high" || compact, alpha: true, powerPreference: "high-performance" }}
         >
           <ambientLight intensity={0.35 * light} />
           {/* Warm key light from the upper right-front */}
@@ -73,6 +76,7 @@ export default function BeautyCanvas({ quality, mode, categories, scroll, pointe
             quality={quality}
             config={config}
             categories={categories}
+            compact={compact}
             scroll={scroll}
             pointer={pointer}
           />

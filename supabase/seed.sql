@@ -10,12 +10,12 @@ insert into public.site_settings (
   holidays, theme, logo_url, hero, seo_title, seo_description, sections
 ) values (
   1, 'Aurelle Beauty Studio', 'Aurelle', 'Skin, hair & bridal artistry', 'Aurelle Beauty Studio is a calm, light-filled salon for skin rituals, hair colour, nails and bridal makeup. Book your appointment online in under a minute.',
-  '+91 9215870786', '919215870786', 'hello@aurelle.example.com', '{"line1":"14 Petal Lane, Ground Floor","line2":"Near Carter Road Promenade","city":"Mumbai","region":"Maharashtra","postalCode":"400050","country":"IN"}'::jsonb,
-  'https://www.google.com/maps?q=Bandra+West,+Mumbai&output=embed', 'https://maps.google.com/?q=Bandra+West,+Mumbai', 'https://instagram.com/', 'https://facebook.com/', 'https://youtube.com/',
-  '{"mon":null,"tue":{"open":"10:00","close":"20:00"},"wed":{"open":"10:00","close":"20:00"},"thu":{"open":"10:00","close":"20:00"},"fri":{"open":"10:00","close":"21:00"},"sat":{"open":"09:00","close":"21:00"},"sun":{"open":"10:00","close":"18:00"}}'::jsonb, '[{"start":"14:00","end":"14:30","label":"Lunch"}]'::jsonb, array['2026-11-08', '2026-12-25', '2027-01-01']::date[],
+  '+91 9215870786', '919215870786', 'hello@aurelle.example.com', '{"line1":"1418 South Congress Ave, Suite 120","line2":"South Congress District","city":"Austin","region":"TX","postalCode":"78704","country":"US"}'::jsonb,
+  'https://www.google.com/maps?q=South+Congress+Ave,+Austin,+TX&output=embed', 'https://maps.google.com/?q=South+Congress+Ave,+Austin,+TX', 'https://instagram.com/', 'https://facebook.com/', 'https://youtube.com/',
+  '{"mon":null,"tue":{"open":"10:00","close":"20:00"},"wed":{"open":"10:00","close":"20:00"},"thu":{"open":"10:00","close":"20:00"},"fri":{"open":"10:00","close":"21:00"},"sat":{"open":"09:00","close":"21:00"},"sun":{"open":"10:00","close":"18:00"}}'::jsonb, '[{"start":"14:00","end":"14:30","label":"Lunch"}]'::jsonb, array['2026-11-26', '2026-12-25', '2027-01-01']::date[],
   'blush', null,
-  '{"eyebrow":"Beauty Studio · Mumbai","headlineLines":["Where your","glow finds","its light."],"subheading":"Skin rituals, couture hair colour and bridal artistry, crafted slowly in a calm, sunlit studio.","primaryCta":"Book Appointment","secondaryCta":"View Services"}'::jsonb,
-  'Aurelle Beauty Studio — Skin, Hair & Bridal Makeup in Mumbai', 'Aurelle Beauty Studio is a calm, light-filled salon for skin rituals, hair colour, nails and bridal makeup. Book your appointment online in under a minute.', '{"marquee":true,"about":true,"services":true,"process":true,"gallery":true,"team":true,"packages":true,"testimonials":true,"offers":true,"booking":true,"faq":true}'::jsonb
+  '{"eyebrow":"Beauty Studio · Austin, TX","headlineLines":["Where your","glow finds","its light."],"subheading":"Skin rituals, couture hair colour and bridal artistry, crafted slowly in a calm, sunlit studio.","primaryCta":"Book Appointment","secondaryCta":"View Services"}'::jsonb,
+  'Aurelle Beauty Studio — Skin, Hair & Bridal Makeup in Austin, TX', 'Aurelle Beauty Studio is a calm, light-filled salon for skin rituals, hair colour, nails and bridal makeup. Book your appointment online in under a minute.', '{"marquee":true,"about":true,"services":true,"process":true,"gallery":true,"team":true,"packages":true,"testimonials":true,"offers":true,"booking":true,"faq":true}'::jsonb
 ) on conflict (id) do nothing;
 
 insert into public.service_categories (slug, name, sort_order) values
@@ -30,33 +30,33 @@ on conflict (slug) do nothing;
 insert into public.services
   (slug, category_id, name, description, price, price_from, duration_min, image_url, image_alt, is_popular, sort_order)
 values
-  ('signature-cut', (select id from public.service_categories where slug = 'hair'), 'Signature Cut & Style', 'Consultation, wash, precision cut and a blow-dry finished by hand.', 1800, false, 60, '/images/services/signature-cut.jpg', 'Stylist shaping a soft layered haircut', false, 0),
-  ('balayage', (select id from public.service_categories where slug = 'hair'), 'Hand-painted Balayage', 'Sun-kissed, low-maintenance colour painted freehand, with gloss and bond care.', 7500, true, 180, '/images/services/balayage.jpg', 'Long hair with soft caramel balayage', true, 1),
-  ('keratin', (select id from public.service_categories where slug = 'hair'), 'Keratin Smoothing Ritual', 'Frizz-free, glossy hair for up to four months. Formaldehyde-free formula.', 6000, true, 150, '/images/services/keratin.jpg', 'Sleek, glossy straight hair', false, 2),
-  ('hydra-facial', (select id from public.service_categories where slug = 'skin'), 'Hydra Glow Facial', 'Deep cleanse, gentle exfoliation and hydration infusion for instant radiance.', 4500, false, 75, '/images/services/hydra-facial.jpg', 'Client relaxing during a facial treatment', true, 3),
-  ('brow-lash', (select id from public.service_categories where slug = 'skin'), 'Brow Sculpt & Lash Lift', 'Mapped brow shaping and tint with a nourishing, curl-setting lash lift.', 2200, false, 60, '/images/services/brow-lash.jpg', 'Close-up of shaped brows and lifted lashes', false, 4),
-  ('party-makeup', (select id from public.service_categories where slug = 'makeup'), 'Soft Glam Makeup', 'Skin-first, long-wear makeup for parties, shoots and receptions.', 4000, false, 75, '/images/services/party-makeup.jpg', 'Soft glam makeup with luminous skin', false, 5),
-  ('gel-manicure', (select id from public.service_categories where slug = 'nails'), 'Gel Manicure', 'Cuticle care, shaping and a chip-free gel finish that lasts three weeks.', 1500, false, 50, '/images/services/gel-manicure.jpg', 'Neutral glossy gel manicure', false, 6),
-  ('nail-art', (select id from public.service_categories where slug = 'nails'), 'Couture Nail Art', 'Extensions and hand-painted art, from minimalist lines to full chrome.', 2800, true, 90, '/images/services/nail-art.jpg', 'Delicate hand-painted nail art', false, 7),
-  ('bridal-makeup', (select id from public.service_categories where slug = 'bridal'), 'Bridal Makeup', 'HD airbrush makeup, hairstyling and draping by our senior bridal artist.', 25000, true, 180, '/images/services/bridal-makeup.jpg', 'Bride with luminous, elegant makeup', true, 8),
-  ('bridal-trial', (select id from public.service_categories where slug = 'bridal'), 'Bridal Trial', 'A full rehearsal of your wedding look, so the big day holds no surprises.', 6000, false, 120, '/images/services/bridal-trial.jpg', 'Makeup artist testing a bridal look', false, 9),
-  ('aroma-massage', (select id from public.service_categories where slug = 'spa'), 'Aromatherapy Massage', 'Full-body Swedish massage with warm essential oils to melt the week away.', 3500, false, 60, '/images/services/aroma-massage.jpg', 'Calm spa room with candles and towels', false, 10),
-  ('body-polish', (select id from public.service_categories where slug = 'spa'), 'Silk Body Polish', 'Sugar scrub, steam and a shea butter wrap for skin that feels like silk.', 4200, false, 90, '/images/services/body-polish.jpg', 'Bowls of body scrub and fresh petals', false, 11)
+  ('signature-cut', (select id from public.service_categories where slug = 'hair'), 'Signature Cut & Style', 'Consultation, wash, precision cut and a blow-dry finished by hand.', 85, false, 60, '/images/services/signature-cut.jpg', 'Stylist shaping a soft layered haircut', false, 0),
+  ('balayage', (select id from public.service_categories where slug = 'hair'), 'Hand-painted Balayage', 'Sun-kissed, low-maintenance colour painted freehand, with gloss and bond care.', 250, true, 180, '/images/services/balayage.jpg', 'Long hair with soft caramel balayage', true, 1),
+  ('keratin', (select id from public.service_categories where slug = 'hair'), 'Keratin Smoothing Ritual', 'Frizz-free, glossy hair for up to four months. Formaldehyde-free formula.', 300, true, 150, '/images/services/keratin.jpg', 'Sleek, glossy straight hair', false, 2),
+  ('hydra-facial', (select id from public.service_categories where slug = 'skin'), 'Hydra Glow Facial', 'Deep cleanse, gentle exfoliation and hydration infusion for instant radiance.', 175, false, 75, '/images/services/hydra-facial.jpg', 'Client relaxing during a facial treatment', true, 3),
+  ('brow-lash', (select id from public.service_categories where slug = 'skin'), 'Brow Sculpt & Lash Lift', 'Mapped brow shaping and tint with a nourishing, curl-setting lash lift.', 110, false, 60, '/images/services/brow-lash.jpg', 'Close-up of shaped brows and lifted lashes', false, 4),
+  ('party-makeup', (select id from public.service_categories where slug = 'makeup'), 'Soft Glam Makeup', 'Skin-first, long-wear makeup for parties, shoots and receptions.', 150, false, 75, '/images/services/party-makeup.jpg', 'Soft glam makeup with luminous skin', false, 5),
+  ('gel-manicure', (select id from public.service_categories where slug = 'nails'), 'Gel Manicure', 'Cuticle care, shaping and a chip-free gel finish that lasts three weeks.', 55, false, 50, '/images/services/gel-manicure.jpg', 'Neutral glossy gel manicure', false, 6),
+  ('nail-art', (select id from public.service_categories where slug = 'nails'), 'Couture Nail Art', 'Extensions and hand-painted art, from minimalist lines to full chrome.', 85, true, 90, '/images/services/nail-art.jpg', 'Delicate hand-painted nail art', false, 7),
+  ('bridal-makeup', (select id from public.service_categories where slug = 'bridal'), 'Bridal Makeup', 'HD airbrush makeup, bridal hairstyling and veil placement by our senior bridal artist.', 450, true, 180, '/images/services/bridal-makeup.jpg', 'Bride with luminous, elegant makeup', true, 8),
+  ('bridal-trial', (select id from public.service_categories where slug = 'bridal'), 'Bridal Trial', 'A full rehearsal of your wedding look, so the big day holds no surprises.', 200, false, 120, '/images/services/bridal-trial.jpg', 'Makeup artist testing a bridal look', false, 9),
+  ('aroma-massage', (select id from public.service_categories where slug = 'spa'), 'Aromatherapy Massage', 'Full-body Swedish massage with warm essential oils to melt the week away.', 130, false, 60, '/images/services/aroma-massage.jpg', 'Calm spa room with candles and towels', false, 10),
+  ('body-polish', (select id from public.service_categories where slug = 'spa'), 'Silk Body Polish', 'Sugar scrub, steam and a shea butter wrap for skin that feels like silk.', 150, false, 90, '/images/services/body-polish.jpg', 'Bowls of body scrub and fresh petals', false, 11)
 on conflict (slug) do nothing;
 
 do $$ begin
   if not exists (select 1 from public.packages) then
     insert into public.packages (name, tagline, price, price_from, price_note, features, is_highlighted, cta_label, sort_order) values
-      ('Radiance', 'Pre-wedding prep', 18000, false, '3 sessions over 6 weeks', array['2 × Hydra Glow Facials', 'Brow sculpt & lash lift', 'Gel manicure & pedicure', 'Personal skincare plan']::text[], false, 'Enquire', 0),
-      ('The Aurelle Bride', 'Our signature bridal journey', 55000, true, 'Wedding day + trial', array['Bridal trial with senior artist', 'HD airbrush wedding-day makeup', 'Hairstyling & dupatta draping', 'Pre-bridal facial & body polish', 'Touch-up kit to take home']::text[], true, 'Enquire', 1),
-      ('Slow Sunday', 'Half-day spa escape', 9500, false, 'Approx. 4 hours', array['Aromatherapy massage', 'Silk body polish', 'Hydrating facial', 'Herbal tea & light bites']::text[], false, 'Enquire', 2);
+      ('Radiance', 'Pre-wedding prep', 650, false, '3 sessions over 6 weeks', array['2 × Hydra Glow Facials', 'Brow sculpt & lash lift', 'Gel manicure & pedicure', 'Personal skincare plan']::text[], false, 'Enquire', 0),
+      ('The Aurelle Bride', 'Our signature bridal journey', 1800, true, 'Wedding day + trial', array['Bridal trial with senior artist', 'HD airbrush wedding-day makeup', 'Bridal hairstyling & veil placement', 'Bridesmaid makeup add-on available', 'Touch-up kit to take home']::text[], true, 'Enquire', 1),
+      ('Slow Sunday', 'Half-day spa escape', 395, false, 'Approx. 4 hours', array['Aromatherapy massage', 'Silk body polish', 'Hydrating facial', 'Herbal tea & light bites']::text[], false, 'Enquire', 2);
   end if;
 end $$;
 
 do $$ begin
   if not exists (select 1 from public.offers) then
     insert into public.offers (title, subtitle, discount_text, code, cta_label, start_date, end_date, is_active, show_countdown) values
-      ('20% off all bridal trials', 'Book a bridal trial this season and get 20% off, plus a complimentary hydrating facial.', 'Festive Offer', 'GLOW20', 'Claim offer', now(), '2026-12-31T23:59:59+05:30', true, true);
+      ('20% off all bridal trials', 'Book a bridal trial this season and get 20% off, plus a complimentary hydrating facial.', 'Holiday Offer', 'GLOW20', 'Claim offer', now(), '2026-12-31T23:59:59-06:00', true, true);
   end if;
 end $$;
 
@@ -76,11 +76,11 @@ end $$;
 do $$ begin
   if not exists (select 1 from public.testimonials) then
     insert into public.testimonials (name, location, service, text, rating, sort_order) values
-      ('Priya M.', 'Bandra', 'Bridal Makeup', 'I cried happy tears when I saw myself. The makeup lasted through a 14-hour wedding and still looked fresh in the last photos.', 5, 0),
-      ('Sana K.', 'Khar', 'Balayage', 'Finally a colourist who listens. My balayage grew out so softly that I went four months without a touch-up.', 5, 1),
-      ('Neha D.', 'Juhu', 'Hydra Glow Facial', 'The calmest hour of my month. My skin was glowing for a week and nobody tried to sell me ten products.', 5, 2),
-      ('Aditi S.', 'Andheri', 'Gel Manicure', 'Spotless hygiene, gorgeous studio and a manicure that genuinely lasted three weeks.', 5, 3),
-      ('Kavya R.', 'Powai', 'Bridal Trial', 'The trial took away all my wedding-day nerves. Ananya explained every step and adjusted until it felt like me.', 5, 4);
+      ('Emily R.', 'South Congress', 'Bridal Makeup', 'I cried happy tears when I saw myself. The makeup lasted through a 14-hour wedding and still looked fresh in the last photos.', 5, 0),
+      ('Sofia K.', 'Zilker', 'Balayage', 'Finally a colourist who listens. My balayage grew out so softly that I went four months without a touch-up.', 5, 1),
+      ('Hannah D.', 'Hyde Park', 'Hydra Glow Facial', 'The calmest hour of my month. My skin was glowing for a week and nobody tried to sell me ten products.', 5, 2),
+      ('Maya S.', 'East Austin', 'Gel Manicure', 'Spotless hygiene, gorgeous studio and a manicure that genuinely lasted three weeks.', 5, 3),
+      ('Jessica L.', 'Mueller', 'Bridal Trial', 'The trial took away all my wedding-day nerves. Ananya explained every step and adjusted until it felt like me.', 5, 4);
   end if;
 end $$;
 

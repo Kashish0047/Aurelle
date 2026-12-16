@@ -72,7 +72,7 @@ export function HeroVisual({ scroll }: Pick<SceneInputs, "scroll">) {
     <div className="absolute inset-0">
       <SceneFallback />
       {show3d && (
-        <BeautyCanvas mode="hero" quality={lowEnd ? "lite" : "high"} scroll={scroll} pointer={pointer} />
+        <BeautyCanvas mode="hero" quality={lowEnd ? "lite" : "high"} compact={isPhone} scroll={scroll} pointer={pointer} />
       )}
     </div>
   );

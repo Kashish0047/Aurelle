@@ -22,6 +22,9 @@
   --whatsapp: #25d366;
 
   --nav-height: 4.5rem;
+  /* Sample-site strip above the navbar (set in app/layout.tsx when siteConfig.sampleNotice is on). */
+  --notice-height: 0rem;
+  --header-height: calc(var(--nav-height) + var(--notice-height));
 }
 
 /* Map tokens to Tailwind utilities: bg-bg, text-ink, border-line, text-accent … */
@@ -86,6 +89,15 @@
   overflow: hidden;
   padding-bottom: 0.08em;
   margin-bottom: -0.08em;
+}
+
+/* Hero headline: tight 0.92 line-height, so descenders (y, g, p) need a deeper mask than mask-line
+   gives, or their tails are clipped. The negative margin keeps the lines' spacing unchanged. */
+@utility mask-line-deep {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.22em;
+  margin-bottom: -0.22em;
 }
 
 /* ── Base ───────────────────────────────────────────────────────────── */
@@ -196,7 +208,8 @@ html[data-intro-skip] .preloader {
 
   /* Hero entrance (html.js = JavaScript is running; without it, content is simply visible). */
   .js .reveal-line {
-    transform: translate3d(0, 110%, 0);
+    /* Starts below the deeper hero mask (mask-line-deep), so no letter tops peek out before it rises. */
+    transform: translate3d(0, 150%, 0);
     animation: intro-line 1.3s var(--ease-out-expo) forwards;
     animation-delay: calc(var(--intro-delay) + var(--i, 0) * 0.12s);
   }

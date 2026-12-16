@@ -15,6 +15,8 @@ interface Props extends SceneInputs {
   config: HeroSceneConfig;
   /** Services mode: category id of each card along the track, in order (drives the tint). */
   categories?: string[];
+  /** Hero on phones: the canvas is a small stage of its own above the text, so centre and fit the product. */
+  compact?: boolean;
 }
 
 /**
@@ -29,7 +31,7 @@ interface Props extends SceneInputs {
  *              shrinks and spins away while the next grows in. Its tint eases to the
  *              categoryTints colour of the cards in view.
  */
-export function BeautyScene({ mode, quality, config, categories = [], scroll, pointer }: Props) {
+export function BeautyScene({ mode, quality, config, categories = [], compact = false, scroll, pointer }: Props) {
   const m = useBeautyMaterials(config, quality);
   const { viewport } = useThree();
   const root = useRef<Group>(null);
@@ -43,10 +45,16 @@ export function BeautyScene({ mode, quality, config, categories = [], scroll, po
   const list = mode === "hero" ? [config.objects[0]] : config.objects;
 
   // Hero layout: beside the headline on wide screens, centred above it on portrait screens.
-  const portrait = viewport.aspect < 1;
+  // Compact (phones): the canvas is only the stage above the text, so centre the product in it and
+  // size it to fit, leaving room for the pearl and the scroll-out lift.
+  const portrait = compact || viewport.aspect < 1;
   const heroX = portrait ? 0 : viewport.width * 0.2;
-  const heroY = portrait ? viewport.height * 0.28 : 0;
-  const heroScale = portrait ? Math.min(0.75, viewport.width / 4.6) : 1.15;
+  const heroY = compact ? -viewport.height * 0.04 : portrait ? viewport.height * 0.28 : 0;
+  const heroScale = compact
+    ? Math.min(0.85, viewport.height / 5.2, viewport.width / 4.4)
+    : portrait
+      ? Math.min(0.75, viewport.width / 4.6)
+      : 1.15;
   const drift = viewport.width * 0.08 * config.blobFollow;
   /** The pearl sits well behind the product so wide objects (the open compact) never cut into it. */
   const BLOB_Z = -2.6;

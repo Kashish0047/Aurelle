@@ -135,9 +135,13 @@ export function Footer({ content }: { content: SiteContent }) {
         {credit.show && (
           <p>
             {credit.prefix}{" "}
-            <a href={credit.url} target="_blank" rel="noopener" className="link-underline text-ink">
-              {credit.name}
-            </a>
+            {credit.url ? (
+              <a href={credit.url} target="_blank" rel="noopener" className="link-underline text-ink">
+                {credit.name}
+              </a>
+            ) : (
+              <span className="text-ink">{credit.name}</span>
+            )}
           </p>
         )}
       </div>

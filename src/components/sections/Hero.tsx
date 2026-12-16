@@ -53,9 +53,11 @@ export function Hero() {
       ref={root}
       id={TOP_ID}
       aria-labelledby="hero-title"
-      className="relative isolate flex min-h-[100svh] flex-col justify-end overflow-hidden"
+      className="relative isolate flex min-h-[100svh] flex-col overflow-hidden md:justify-end"
     >
-      <div className="hero-visual absolute inset-0 -z-10">
+      {/* Phones: the visual gets its own stage under the nav, so it never overlaps the text.
+          Wider screens: it fills the hero, behind and beside the text. */}
+      <div className="hero-visual relative mt-[var(--header-height)] h-[clamp(13rem,36svh,20rem)] shrink-0 md:absolute md:inset-0 md:-z-10 md:mt-0 md:h-auto">
         <HeroVisual scroll={scroll} />
       </div>
       {/* Soft wash of the background colour behind the text, for legibility over the 3D scene */}
@@ -64,15 +66,15 @@ export function Hero() {
         className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-3/4 bg-linear-to-t from-bg via-bg/75 to-transparent md:h-2/3 md:via-bg/30"
       />
 
-      <div className="hero-content container-site relative pb-10 pt-[calc(var(--nav-height)+3rem)] md:pb-14">
-        <RatingChip className="reveal-up mb-7" style={order(0)} />
+      <div className="hero-content container-site relative mt-auto pb-10 pt-2 md:mt-0 md:pb-14 md:pt-[calc(var(--header-height)+3rem)]">
+        <RatingChip className="reveal-up mb-5 md:mb-7" style={order(0)} />
         <p className="reveal-up eyebrow mb-5" style={order(1)}>
           {hero.eyebrow}
         </p>
 
         <h1 id="hero-title" className="max-w-[11ch] text-display">
           {hero.headlineLines.map((line, i) => (
-            <span key={line} className="mask-line">
+            <span key={line} className="mask-line-deep">
               <span className="reveal-line block" style={order(i)}>
                 {line}
               </span>

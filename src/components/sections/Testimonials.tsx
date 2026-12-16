@@ -143,7 +143,14 @@ export function Testimonials() {
                   </blockquote>
                 </div>
                 <figcaption className="flex items-center justify-between gap-4 border-t border-line pt-6 text-sm">
-                  <span className="font-medium">{t.name}</span>
+                  <span className="flex flex-wrap items-center gap-2">
+                    <span className="font-medium">{t.name}</span>
+                    {copy.sampleLabel && (
+                      <span className="rounded-full border border-line px-2 py-0.5 text-[0.65rem] uppercase tracking-[0.15em] text-muted">
+                        {copy.sampleLabel}
+                      </span>
+                    )}
+                  </span>
                   <span className="text-right text-muted">{[t.service, t.location].filter(Boolean).join(" · ")}</span>
                 </figcaption>
               </figure>

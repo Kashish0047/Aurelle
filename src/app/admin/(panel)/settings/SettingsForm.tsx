@@ -303,7 +303,7 @@ export function SettingsForm({ defaults, today, locale }: { defaults: SettingsVa
 
       <Anchor id="hero">
         <FormSection title="Hero (top of the home page)">
-          {input("hero.eyebrow", "Small line above the headline", { placeholder: "Beauty Studio · Mumbai" })}
+          {input("hero.eyebrow", "Small line above the headline", { placeholder: "Beauty Studio · Austin, TX" })}
           <Field id="hero.headline" label="Headline" hint="Each line on its own row (up to 4)." error={err("hero.headline")}>
             <textarea id="hero.headline" {...register("hero.headline")} rows={3} className={textareaClass(!!err("hero.headline"))} />
           </Field>

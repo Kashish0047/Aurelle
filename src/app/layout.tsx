@@ -64,7 +64,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     <html
       lang={siteConfig.locale}
       className={`${serifFont.variable} ${sansFont.variable}`}
-      style={themeToCssVars(theme)}
+      // The sample-site strip sits above the navbar; --header-height (globals.css) includes it.
+      style={{ ...themeToCssVars(theme), ...(siteConfig.sampleNotice ? { "--notice-height": "1.75rem" } : {}) }}
       data-intro={preloaderOn ? undefined : "done"}
       data-intro-skip={preloaderOn ? undefined : ""}
       // The intro script may add data attributes before React hydrates.

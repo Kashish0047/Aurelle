@@ -11,7 +11,7 @@ export const bookingConfig: BookingConfig = {
   // "instant" only works with "google-sheets" or "supabase" (they can check free seats).
   // Everything else: "manual".
   confirmationMode: "manual",
-  timezone: "Asia/Kolkata",
+  timezone: "America/Chicago",
   slotMinutes: 30,
 
   weeklyHours: {
@@ -26,7 +26,7 @@ export const bookingConfig: BookingConfig = {
 
   breaks: [{ start: "14:00", end: "14:30", label: "Lunch" }],
 
-  holidays: ["2026-11-08", "2026-12-25", "2027-01-01"],
+  holidays: ["2026-11-26", "2026-12-25", "2027-01-01"],
 
   sameDayCutoffMinutes: 90,
   bookingWindowDays: 45,

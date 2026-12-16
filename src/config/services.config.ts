@@ -15,7 +15,7 @@ export const serviceCategories = [
 
 export type ServiceCategoryId = (typeof serviceCategories)[number]["id"];
 
-/** Prices are in the currency set in site.config.ts (INR by default). */
+/** Prices are in the currency set in site.config.ts (USD for this site). */
 export const services: Service<ServiceCategoryId>[] = [
   {
     id: "signature-cut",
@@ -23,7 +23,7 @@ export const services: Service<ServiceCategoryId>[] = [
     name: "Signature Cut & Style",
     description: "Consultation, wash, precision cut and a blow-dry finished by hand.",
     durationMinutes: 60,
-    price: 1800,
+    price: 85,
     image: { src: "/images/services/signature-cut.jpg", alt: "Stylist shaping a soft layered haircut" },
   },
   {
@@ -32,7 +32,7 @@ export const services: Service<ServiceCategoryId>[] = [
     name: "Hand-painted Balayage",
     description: "Sun-kissed, low-maintenance colour painted freehand, with gloss and bond care.",
     durationMinutes: 180,
-    price: 7500,
+    price: 250,
     priceFrom: true,
     popular: true,
     image: { src: "/images/services/balayage.jpg", alt: "Long hair with soft caramel balayage" },
@@ -43,7 +43,7 @@ export const services: Service<ServiceCategoryId>[] = [
     name: "Keratin Smoothing Ritual",
     description: "Frizz-free, glossy hair for up to four months. Formaldehyde-free formula.",
     durationMinutes: 150,
-    price: 6000,
+    price: 300,
     priceFrom: true,
     image: { src: "/images/services/keratin.jpg", alt: "Sleek, glossy straight hair" },
   },
@@ -53,7 +53,7 @@ export const services: Service<ServiceCategoryId>[] = [
     name: "Hydra Glow Facial",
     description: "Deep cleanse, gentle exfoliation and hydration infusion for instant radiance.",
     durationMinutes: 75,
-    price: 4500,
+    price: 175,
     popular: true,
     image: { src: "/images/services/hydra-facial.jpg", alt: "Client relaxing during a facial treatment" },
   },
@@ -63,7 +63,7 @@ export const services: Service<ServiceCategoryId>[] = [
     name: "Brow Sculpt & Lash Lift",
     description: "Mapped brow shaping and tint with a nourishing, curl-setting lash lift.",
     durationMinutes: 60,
-    price: 2200,
+    price: 110,
     image: { src: "/images/services/brow-lash.jpg", alt: "Close-up of shaped brows and lifted lashes" },
   },
   {
@@ -72,7 +72,7 @@ export const services: Service<ServiceCategoryId>[] = [
     name: "Soft Glam Makeup",
     description: "Skin-first, long-wear makeup for parties, shoots and receptions.",
     durationMinutes: 75,
-    price: 4000,
+    price: 150,
     image: { src: "/images/services/party-makeup.jpg", alt: "Soft glam makeup with luminous skin" },
   },
   {
@@ -81,7 +81,7 @@ export const services: Service<ServiceCategoryId>[] = [
     name: "Gel Manicure",
     description: "Cuticle care, shaping and a chip-free gel finish that lasts three weeks.",
     durationMinutes: 50,
-    price: 1500,
+    price: 55,
     image: { src: "/images/services/gel-manicure.jpg", alt: "Neutral glossy gel manicure" },
   },
   {
@@ -90,7 +90,7 @@ export const services: Service<ServiceCategoryId>[] = [
     name: "Couture Nail Art",
     description: "Extensions and hand-painted art, from minimalist lines to full chrome.",
     durationMinutes: 90,
-    price: 2800,
+    price: 85,
     priceFrom: true,
     image: { src: "/images/services/nail-art.jpg", alt: "Delicate hand-painted nail art" },
   },
@@ -98,9 +98,9 @@ export const services: Service<ServiceCategoryId>[] = [
     id: "bridal-makeup",
     category: "bridal",
     name: "Bridal Makeup",
-    description: "HD airbrush makeup, hairstyling and draping by our senior bridal artist.",
+    description: "HD airbrush makeup, bridal hairstyling and veil placement by our senior bridal artist.",
     durationMinutes: 180,
-    price: 25000,
+    price: 450,
     priceFrom: true,
     popular: true,
     image: { src: "/images/services/bridal-makeup.jpg", alt: "Bride with luminous, elegant makeup" },
@@ -111,7 +111,7 @@ export const services: Service<ServiceCategoryId>[] = [
     name: "Bridal Trial",
     description: "A full rehearsal of your wedding look, so the big day holds no surprises.",
     durationMinutes: 120,
-    price: 6000,
+    price: 200,
     image: { src: "/images/services/bridal-trial.jpg", alt: "Makeup artist testing a bridal look" },
   },
   {
@@ -120,7 +120,7 @@ export const services: Service<ServiceCategoryId>[] = [
     name: "Aromatherapy Massage",
     description: "Full-body Swedish massage with warm essential oils to melt the week away.",
     durationMinutes: 60,
-    price: 3500,
+    price: 130,
     image: { src: "/images/services/aroma-massage.jpg", alt: "Calm spa room with candles and towels" },
   },
   {
@@ -129,7 +129,7 @@ export const services: Service<ServiceCategoryId>[] = [
     name: "Silk Body Polish",
     description: "Sugar scrub, steam and a shea butter wrap for skin that feels like silk.",
     durationMinutes: 90,
-    price: 4200,
+    price: 150,
     image: { src: "/images/services/body-polish.jpg", alt: "Bowls of body scrub and fresh petals" },
   },
 ];

@@ -33,7 +33,7 @@ export const contentConfig: ContentConfig = {
   },
 
   hero: {
-    eyebrow: "Beauty Studio · Mumbai",
+    eyebrow: "Beauty Studio · Austin, TX",
     headlineLines: ["Where your", "glow finds", "its light."],
     subheading:
       "Skin rituals, couture hair colour and bridal artistry, crafted slowly in a calm, sunlit studio.",
@@ -105,7 +105,7 @@ export const contentConfig: ContentConfig = {
   gallery: {
     eyebrow: "Lookbook",
     title: "Recent work",
-    intro: "Real clients, real light. Tap any image to view it full screen.",
+    intro: "Sample looks in soft, natural light. Tap any image to view it full screen.",
   },
 
   team: {
@@ -126,14 +126,15 @@ export const contentConfig: ContentConfig = {
     eyebrow: "Kind Words",
     title: "Loved by our clients",
     googleReviewsLabel: "Read all reviews on Google",
+    sampleLabel: "Sample review",
   },
 
   offers: {
-    eyebrow: "Festive Offer",
+    eyebrow: "Holiday Offer",
     title: "20% off all bridal trials",
     description: "Book a bridal trial this season and get 20% off, plus a complimentary hydrating facial.",
     code: "GLOW20",
-    endsAt: "2026-12-31T23:59:59+05:30",
+    endsAt: "2026-12-31T23:59:59-06:00",
     ctaLabel: "Claim offer",
     endsInLabel: "Offer ends in",
     copyLabel: "Copy code",
